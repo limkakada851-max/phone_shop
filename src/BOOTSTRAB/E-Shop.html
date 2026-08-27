@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Shop</title>
+    <link rel="stylesheet" href="css/bootstrap.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+</head>
+<link rel="stylesheet" href="e-shop.css">
+<style>
+
+</style>
+<body class="bg-light">
+
+
+<!-- ==================== NAVBAR START ==================== -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm fixed-top navbar-smart">
+  <div class="container">
+    <!-- Brand Name -->
+    <a class="navbar-brand fw-bold text-info fs-3" href="#">E-Shop</a>
+    
+    <!-- Mobile Toggle Button -->
+    <button class="navbar-brand navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Navbar Links & Actions -->
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0 fw-semibold">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="#">Home</a>
+        </li>
+        
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="womenDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                Women
+            </a>
+            <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="womenDropdown">
+                <li><a class="dropdown-item" href="#women-dresses">Dresses</a></li>
+                <li><a class="dropdown-item" href="#women-shoes">Shoes</a></li>
+                <li><a class="dropdown-item" href="#women-bags">Bags</a></li>
+            </ul>
+        </li>
+
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="menDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                Men
+            </a>
+            <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="menDropdown">
+                <li><a class="dropdown-item" href="#men-jackets">Dresses</a></li>
+                <li><a class="dropdown-item" href="#men-shoes">Shoes</a></li>
+                <li><a class="dropdown-item" href="#men-watches">Watches</a></li>
+            </ul>
+        </li>
+        
+        <li class="nav-item">
+          <a class="nav-link" href="#about-us">About Us</a>
+        </li>
+      </ul>
+
+      <!-- Search Bar & Cart Icons -->
+      <div class="d-flex align-items-center gap-3">
+        <form class="d-flex" role="search">
+          <input class="form-control me-2" type="search" placeholder="Search product..." aria-label="Search">
+          <button class="btn btn-outline-info" type="submit">Search</button>
+        </form>
+        
+        <!-- Shopping Cart Icon (Uses From Bootstrap Icons) -->
+        <a href="#" class="text-white position-relative fs-4 mx-2">
+          <i class="bi bi-cart3"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+<!-- ==================== NAVBAR END ==================== -->
+
+
+
+
+
+<!-- Big Hero Image Banner -->
+<div class="bg-dark text-white text-center d-flex align-items-center justify-content-center" style="height: 400px; min-width: 50px; border-radius: 5px; background: url(https://lens.usercontent.google.com/banana?agsi=CmdnbG9iYWw6OjAwMDA1NWNmZWM3MDAyNmQ6MDAwMDAwZWI6MTpmOTVhMmNjMzBjMGY1YjJkOjAwMDA1NWNmZWM3MDAyNmQ6MDAwMDAyZDllMDEwMzM2ODowMDA2NTY4Mzk0YWI0YjRmEAIYAQ==) no-repeat center center/cover;">
+</div>
+
+<!--Description Style-->
+<h1 style="font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif; color: lightblue; text-align: center;">WELCOME TO E-SHOP</h1>
+<marquee behavior="" direction=""><P style="font-size: 20px; color:lightseagreen;">គេហទំព័រពាណិជ្ជកម្មអេឡិចត្រូនិចដ៏ទំនើបមួយនេះ គឺជាផ្សារឌីជីថលលំដាប់ខ្ពស់ ដែលត្រូវបានបង្កើតឡើងដើម្បីបំពេញរាល់តម្រូវការការរស់នៅរបស់អតិថិជនសម័យថ្មី។</P></marquee>
+<hr size="25" color="Black">
+
+
+
+
+
+
+<!--Women Product Start-->
+
+<!-- ================= ផ្នែកសម្លៀកបំពាក់ (Dresses) ================= -->
+<div id="women-dresses" class="container mt-4 pt-5">
+    <h2 class="fw-bold mb-4 text-dark border-bottom pb-2">Women's Dresses</h2>
+    <div class="row g-4">
+        <!-- Dress 1 -->
+        <div class="col-md-4">
+            <div class="card shadow">
+                <div class="bg-info text-white fw-bold fs-3 p-2">Instock</div>
+                <img src="https://i.pinimg.com/1200x/75/64/ba/7564bab7612da8602d69f610605432b9.jpg" class="card-img-top" alt="Dress">
+                <div class="card-body">
+                    <h4 class="fw-bold">SWEAT SHIRT</h4>
+                    <h3 class="text-danger fw-light">9.99$</h3>
+                    <p class="fs-5">Casual cream sweatshirt.</p>
+                    <button class="btn btn-primary w-100 fw-bold">Choose</button>
+                </div>
+            </div>
+        </div>
+        <!-- Dress 2 -->
+        <div class="col-md-4">
+            <div class="card shadow">
+                <div class="bg-info text-white fw-bold fs-3 p-2">Instock</div>
+                <img src="https://i.pinimg.com/736x/53/0d/40/530d4002e8bb329ae1d0fa182a4a984c.jpg" class="card-img-top" alt="Dress">
+                <div class="card-body">
+                    <h4 class="fw-bold">BASE BALL JERSEY</h4>
+                    <h3 class="text-danger fw-light">5.99$</h3>
+                    <p class="fs-5">White streetwear.</p>
+                    <button class="btn btn-primary w-100 fw-bold">Choose</button>
+                </div>
+            </div>
+        </div>
+        <!-- Dress 3 -->
+        <div class="col-md-4">
+            <div class="card shadow">
+                <div class="bg-info text-white fw-bold fs-3 p-2">Instock</div>
+                <img src="https://i.pinimg.com/1200x/75/64/ba/7564bab7612da8602d69f610605432b9.jpg" class="card-img-top" alt="Dress">
+                <div class="card-body">
+                    <h4 class="fw-bold">SWEAT SHIRT</h4>
+                    <h3 class="text-danger fw-light">9.99$</h3>
+                    <p class="fs-5">Casual cream sweatshirt.</p>
+                    <button class="btn btn-primary w-100 fw-bold">Choose</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ================= ផ្នែកស្បែកជើង (Shoes) ================= -->
+<div id="women-shoes" class="container mt-4 pt-5">
+    <h2 class="fw-bold mb-4 text-dark border-bottom pb-2">Women's Shoes</h2>
+    <div class="row g-4">
+        <!-- Shoe 1 -->
+        <div class="col-md-4">
+            <div class="card shadow">
+                <div class="bg-info text-white fw-bold fs-3 p-2">Instock</div>
+                <img class="img w-100" src="https://i.pinimg.com/736x/29/42/30/29423099c6f3966411590ce08ac478f7.jpg" class="card-img-top" alt="Shoe">
+                <div class="card-body">
+                    <h4 class="fw-bold">HIGHT-TOP SNEAKERS</h4>
+                    <h3 class="text-danger fw-light">10.99$</h3>
+                    <p class="fs-5">Cute mint green.</p>
+                    <button class="btn btn-primary w-100 fw-bold">Choose</button>
+                </div>
+            </div>
+        </div>
+        <!-- Shoe 2 -->
+        <div class="col-md-4">
+            <div class="card shadow">
+                <div class="bg-info text-white fw-bold fs-3 p-2">Instock</div>
+                <img src="https://i.pinimg.com/736x/0a/5b/ad/0a5badb9502193ed274949bf7d2e1637.jpg" class="card-img-top" alt="Shoe">
+                <div class="card-body">
+                    <h4 class="fw-bold">CHELSEA BOOTS</h4>
+                    <h3 class="text-danger fw-light">15.99$</h3>
+                    <p class="fs-5">Kids Chelsea Ankle Boots.</p>
+                    <button class="btn btn-primary w-100 fw-bold">Choose</button>
+                </div>
+            </div>
+        </div>
+        <!-- Shoe 3 -->
+        <div class="col-md-4">
+            <div class="card shadow">
+                <div class="bg-info text-white fw-bold fs-3 p-2">Instock</div>
+                <img src="https://i.pinimg.com/736x/bb/09/49/bb0949981a6992e3b8219eeadbeda25f.jpg" class="card-img-top" alt="Shoe">
+                <div class="card-body">
+                    <h4 class="fw-bold">COMBAT BOOTS</h4>
+                    <h3 class="text-danger fw-light">19.99$</h3>
+                    <p class="fs-5">Block Heel Combat Boots.</p>
+                    <button class="btn btn-primary w-100 fw-bold">Choose</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ================= ផ្នែកកាបូប (Bags) ================= -->
+<div id="women-bags" class="container mt-4 pt-5">
+    <h2 class="fw-bold mb-4 text-dark border-bottom pb-2">Women's Bags</h2>
+    <div class="row g-4">
+        <!-- Bag 1 -->
+        <div class="col-md-4">
+            <div class="card shadow">
+                <div class="bg-info text-white fw-bold fs-3 p-2">Instock</div>
+                <img class="img w-100" src="https://i.pinimg.com/736x/06/15/ab/0615ab3f841b655746c22956a5fbd0b2.jpg" class="card-img-top" alt="Bag">
+                <div class="card-body">
+                    <h4 class="fw-bold">TOP-HANDLE BAG</h4>
+                    <h3 class="text-danger fw-light">15.99$</h3>
+                    <p class="fs-5">Classic Pink Top Handle Bag.</p>
+                    <button class="btn btn-primary w-100 fw-bold">Choose</button>
+                </div>
+            </div>
+        </div>
+        <!-- Bag 2 -->
+        <div class="col-md-4">
+            <div class="card shadow">
+                <div class="bg-info text-white fw-bold fs-3 p-2">Instock</div>
+                <img src="https://i.pinimg.com/736x/87/85/5a/87855a6f3483acafbdf1225bf8cdb9a3.jpg" class="card-img-top" alt="Bag">
+                <div class="card-body">
+                    <h4 class="fw-bold">TOP-HANDLE BAG</h4>
+                    <h3 class="text-danger fw-light">18.99$</h3>
+                    <p class="fs-5">Samantha Vega Pink Bow.</p>
+                    <button class="btn btn-primary w-100 fw-bold">Choose</button>
+                </div>
+            </div>
+        </div>
+        <!-- Bag 3 -->
+        <div class="col-md-4">
+            <div class="card shadow">
+                <div class="bg-info text-white fw-bold fs-3 p-2">Instock</div>
+                <img src="https://i.pinimg.com/736x/2b/06/66/2b066661f4ce46b8e2ab9b23614797c3.jpg" class="card-img-top" alt="Bag">
+                <div class="card-body">
+                    <h4 class="fw-bold">SCALLOP</h4>
+                    <h3 class="text-danger fw-light">15.99$</h3>
+                    <p class="fs-5">Scalloped Trim Pink.</p>
+                    <button class="btn btn-primary w-100 fw-bold">Choose</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--Women Product End-->
+
+
+
+
+
+<!--Men Product Start-->
+
+<!-- ================= ផ្នែកសម្លៀកបំពាក់ (Dresses) ================= -->
+<div id="men-jackets" class="container mt-5 pt-5">
+    <h2 class="fw-bold mb-4 text-dark border-bottom pb-2">Men's Dresses</h2>
+    <div class="row g-4">
+        <!-- Dress 1 -->
+        <div class="col-md-4">
+            <div class="card shadow">
+                <div class="bg-info text-white fw-bold fs-3 p-2">Instock</div>
+                <img src="https://i.pinimg.com/1200x/52/34/f2/5234f25fa78fc103e303f3f9d93dfeee.jpg" class="card-img-top w-100" alt="Men Product 1">
+                <div class="card-body">
+                    <h4 class="fw-bold">BOMBER JACKET</h4>
+                    <h3 class="text-danger fw-light">16.99$</h3>
+                    <p class="fs-5">Men's White Bomber Jacket.</p>
+                    <button class="btn btn-primary w-100 fw-bold">Choose</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dress 2 -->
+        <div class="col-md-4">
+            <div class="card shadow">
+                <div class="bg-info text-white fw-bold fs-3 p-2">Instock</div>
+                <img src="https://i.pinimg.com/1200x/49/32/e8/4932e8da16219fd4d63b99fda904af71.jpg" class="card-img-top w-100" alt="Men Product 2">
+                <div class="card-body">
+                    <h4 class="fw-bold">FLIGHT JACKET</h4>
+                    <h3 class="text-danger fw-light">18.99$</h3>
+                    <p class="fs-5">Men's Lightweight Bomber Jacket.</p>
+                    <button class="btn btn-primary w-100 fw-bold">Choose</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dress 3 -->
+        <div class="col-md-4">
+            <div class="card shadow">
+                <div class="bg-info text-white fw-bold fs-3 p-2">Instock</div>
+                <img src="https://i.pinimg.com/736x/4c/d0/94/4cd094c4a57746a17cddf771a60b67db.jpg" class="card-img-top w-100" alt="Men Product 3">
+                <div class="card-body">
+                    <h4 class="fw-bold">SHIRT JACKET</h4>
+                    <h3 class="text-danger fw-light">25.99$</h3>
+                    <p class="fs-5">Men's Black Shirt Jacket.</p>
+                    <button class="btn btn-primary w-100 fw-bold">Choose</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ================= ផ្នែកស្បែកជើង (Shoes) ================= -->
+<div id="men-shoes" class="container mt-4 pt-5">
+    <h2 class="fw-bold mb-4 text-dark border-bottom pb-2">Men's Shoes</h2>
+    <div class="row g-4">
+        <!-- Shoe 1 -->
+        <div class="col-md-4">
+            <div class="card shadow">
+                <div class="bg-info text-white fw-bold fs-3 p-2">Instock</div>
+                <img src="https://i.pinimg.com/1200x/e8/fd/c1/e8fdc1cafebf6361b199dc574b87e8d7.jpg" class="card-img-top w-100" alt="Men Product 4">
+                <div class="card-body">
+                    <h4 class="fw-bold">SPORTS SHOES</h4>
+                    <h3 class="text-danger fw-light">15.99$</h3>
+                    <p class="fs-5">Casual Blue Athletic Trainers.</p>
+                    <button class="btn btn-primary w-100 fw-bold">Choose</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Shoe 2 -->
+        <div class="col-md-4">
+            <div class="card shadow">
+                <div class="bg-info text-white fw-bold fs-3 p-2">Instock</div>
+                <img src="https://i.pinimg.com/1200x/95/36/54/953654e032aadd1847d5921b1d0abc5a.jpg" class="card-img-top w-100" alt="Men Product 5">
+                <div class="card-body">
+                    <h4 class="fw-bold">OXFORD SHOES </h4>
+                    <h3 class="text-danger fw-light">19.99$</h3>
+                    <p class="fs-5">Black Platform Oxford Shoes.</p>
+                    <button class="btn btn-primary w-100 fw-bold">Choose</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Shoe 3 -->
+        <div class="col-md-4">
+            <div class="card shadow">
+                <div class="bg-info text-white fw-bold fs-3 p-2">Instock</div>
+                <img src="https://i.pinimg.com/736x/0b/af/43/0baf433293a37ae2ee5f843f51ef85be.jpg" class="card-img-top w-100" alt="Men Product 6">
+                <div class="card-body">
+                    <h4 class="fw-bold">MESH SNEAKERS</h4>
+                    <h3 class="text-danger fw-light">16.99$</h3>
+                    <p class="fs-5">Grey Mesh Sporty Sneakers.</p>
+                    <button class="btn btn-primary w-100 fw-bold">Choose</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ================= ផ្នែកនាឡិកា (Watches) ================= -->
+<div id="men-watches" class="container mt-4 pt-5 mb-5">
+    <h2 class="fw-bold mb-4 text-dark border-bottom pb-2">Men's Watches</h2>
+    <div class="row g-4">
+        <!-- Watch 1 -->
+        <div class="col-md-4">
+            <div class="card shadow">
+                <div class="bg-info text-white fw-bold fs-3 p-2">Instock</div>
+                <img src="https://i.pinimg.com/736x/6d/0c/93/6d0c939ab39d2485f586dff97f1892eb.jpg" class="card-img-top w-100" alt="Men Product 7">
+                <div class="card-body">
+                    <h4 class="fw-bold">QUARTZ WATCH</h4>
+                    <h3 class="text-danger fw-light">69.99$</h3>
+                    <p class="fs-5"> Kasrluo Blue Dial Quartz Watch.</p>
+                    <button class="btn btn-primary w-100 fw-bold">Choose</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Watch 2 -->
+        <div class="col-md-4">
+            <div class="card shadow">
+                <div class="bg-info text-white fw-bold fs-3 p-2">Instock</div>
+                <img src="https://i.pinimg.com/736x/58/be/6e/58be6e45df857def79e85330606973d6.jpg" class="card-img-top w-100" alt="Men Product 8">
+                <div class="card-body">
+                    <h4 class="fw-bold">SMART WATCH</h4>
+                    <h3 class="text-danger fw-light">29.99$</h3>
+                    <p class="fs-5">Waterproof Round Smartwatch.</p>
+                    <button class="btn btn-primary w-100 fw-bold">Choose</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Watch 3 -->
+        <div class="col-md-4">
+            <div class="card shadow">
+                <div class="bg-info text-white fw-bold fs-3 p-2">Instock</div>
+                <img src="https://i.pinimg.com/736x/63/2b/1e/632b1e30e711b0b32639f4ae984b73b4.jpg" class="card-img-top w-100" alt="Men Product 9">
+                <div class="card-body">
+                    <h4 class="fw-bold"> ANDROID SMARTWATCH</h4>
+                    <h3 class="text-danger fw-light">49.99$</h3>
+                    <p class="fs-5">4G LTE/5G Cellular Smartwatch.</p>
+                    <button class="btn btn-primary w-100 fw-bold">Choose</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--Men Product End-->
+
+
+
+
+
+
+
+<!-- ==================== FOOTER START ==================== -->
+<footer id="about-us" class="bg-dark text-white pt-5 pb-4 mt-5">
+  <div class="container text-center text-md-start">
+    <div class="row">
+      
+      <div class="col-md-3 col-lg-3 col-xl-3 mx-auto mt-3">
+        <h5 class="text-uppercase mb-4 font-weight-bold text-info">E-Shop</h5>
+        <p class="text-white-50">Discover our diverse range of premium products, fast shipping, and exceptional customer support service.</p>
+      </div>
+
+      <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mt-3">
+        <h5 class="text-uppercase mb-4 font-weight-bold text-info">Products</h5>
+        <p><a href="#" class="text-white-50 text-decoration-none">Dresses</a></p>
+        <p><a href="#" class="text-white-50 text-decoration-none">Shoes</a></p>
+        <p><a href="#" class="text-white-50 text-decoration-none">Smart Watches</a></p>
+        <p><a href="#" class="text-white-50 text-decoration-none">Headphones</a></p>
+      </div>
+
+      <div class="col-md-3 col-lg-2 col-xl-2 mx-auto mt-3">
+        <h5 class="text-uppercase mb-4 font-weight-bold text-info">Support</h5>
+        <p><a href="#" class="text-white-50 text-decoration-none">Your Account</a></p>
+        <p><a href="#" class="text-white-50 text-decoration-none">Track Order</a></p>
+        <p><a href="#" class="text-white-50 text-decoration-none">Shipping & Returns</a></p>
+        <p><a href="#" class="text-white-50 text-decoration-none">Help Center</a></p>
+      </div>
+
+      <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mt-3">
+        <h5 class="text-uppercase mb-4 font-weight-bold text-info">Stay Updated</h5>
+        <p class="text-white-50">Subscribe to get notifications about discounts.</p>
+        <form class="input-group mb-3">
+          <input type="email" class="form-control" placeholder="Your Email" aria-label="Your Email" required>
+          <button class="btn btn-info text-white fw-bold" type="submit">Join</button>
+        </form>
+      </div>
+
+    </div>
+
+    <hr class="mb-4 mt-4 bg-white">
+
+    <div class="row align-items-center">
+      <div class="col-md-7 col-lg-8">
+        <p class="text-md-start text-center text-white-50">© 2026 E-Shop Central. All rights reserved.</p>
+      </div>
+      <div class="col-md-5 col-lg-4">
+        <div class="text-center text-md-end">
+          <a href="#" class="text-white me-4 text-decoration-none"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="text-white me-4 text-decoration-none"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" class="text-white me-4 text-decoration-none"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="text-white me-4 text-decoration-none"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </div>
+    </div> 
+  </div>
+</footer>
+<!-- ==================== FOOTER END ==================== -->
+
+<!--Smart Navbar-->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    let lastScrollTop = 0;
+    const navbar = document.querySelector('.navbar-smart');
+
+    window.addEventListener('scroll', function() {
+        let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        
+        if (scrollTop > lastScrollTop && scrollTop > 100) {
+            navbar.classList.add('navbar-hidden'); // When scroll ចុះក្រោម -> លាក់ navbar
+        } else {
+            navbar.classList.remove('navbar-hidden'); // When scroll ឡើងលើវិញ -> បង្ហាញ navbar
+        }
+        
+        lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
+    });
+</script>
+
+</body>
+
+</html>
