@@ -1,434 +1,234 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Angkor Mass Store</title>
-<!-- <link rel="stylesheet" href="style.css"> -->
- <style>
-        :root{
-    --gold:#c9962f;
-    --gold-dark:#a9781e;
-    --ink:#1f2430;
-    --muted:#6b7280;
-    --line:#e7e2d6;
-    --bg:#faf8f3;
-    --card:#ffffff;
-    --chip:#f4f0e4;
-    --radius:14px;
-    }
-    *{box-sizing:border-box;}
-    html,body{margin:0;padding:0;}
-    body{
-    font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;
-    background:var(--bg);
-    color:var(--ink);
-    }
-    a{text-decoration:none;color:inherit;}
-    img{max-width:100%;display:block;}
-
-    /* ---------- Top strip ---------- */
-    .topbar{
-    background:linear-gradient(90deg,var(--gold-dark),var(--gold));
-    height:8px;
-    width:100%;
-    }
-
-    /* ---------- Header ---------- */
-    header{
-    background:#fff;
-    border-bottom:1px solid var(--line);
-    padding:16px 24px;
-    }
-    .header-inner{
-    max-width:1400px;
-    margin:0 auto;
-    display:flex;
-    align-items:center;
-    gap:24px;
-    flex-wrap:wrap;
-    }
-    .logo{
-    display:flex;
-    flex-direction:column;
-    line-height:1.1;
-    }
-    .logo-kh{
-    font-size:26px;
-    font-weight:800;
-    color:var(--gold-dark);
-    letter-spacing:.5px;
-    }
-    .logo-sub{
-    font-size:11px;
-    color:var(--muted);
-    border-top:2px solid var(--gold);
-    padding-top:2px;
-    margin-top:2px;
-    }
-    .search-wrap{
-    flex:1 1 320px;
-    min-width:200px;
-    }
-    .search-box{
-    display:flex;
-    align-items:center;
-    border:2px solid var(--gold);
-    border-radius:999px;
-    padding:10px 18px;
-    gap:10px;
-    }
-    .search-box input{
-    border:none;
-    outline:none;
-    flex:1;
-    font-size:15px;
-    background:transparent;
-    color:var(--ink);
-    }
-    .search-box svg{flex-shrink:0;color:var(--gold-dark);}
-    .header-icons{
-    display:flex;
-    align-items:center;
-    gap:22px;
-    color:var(--ink);
-    }
-    .header-icons button{
-    background:none;
-    border:none;
-    cursor:pointer;
-    color:inherit;
-    display:flex;
-    }
-
-    /* ---------- Nav ---------- */
-    nav{
-    background:#fff;
-    border-bottom:1px solid var(--line);
-    }
-    .nav-inner{
-    max-width:1400px;
-    margin:0 auto;
-    display:flex;
-    gap:28px;
-    padding:14px 24px;
-    font-weight:600;
-    font-size:15px;
-    flex-wrap:wrap;
-    }
-    .nav-inner a{
-    display:flex;
-    align-items:center;
-    gap:4px;
-    white-space:nowrap;
-    }
-    .nav-inner a:hover{color:var(--gold-dark);}
-
-    .nav-toggle{display:none;}
-
-    main{
-    max-width:1400px;
-    margin:0 auto;
-    padding:24px;
-    }
-    h2.section-title{
-    font-size:17px;
-    font-weight:700;
-    margin:0 0 16px;
-    }
-
-    .brand-scroll{
-    display:grid;
-    grid-auto-flow:column;
-    grid-auto-columns:120px;
-    gap:14px;
-    overflow-x:auto;
-    padding-bottom:8px;
-    scroll-snap-type:x proximity;
-    }
-    .brand-tile{
-    scroll-snap-align:start;
-    background:#f4f4f4;
-    border-radius:12px;
-    padding:22px 10px;
-    text-align:center;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    gap:14px;
-    font-weight:700;
-    font-size:13px;
-    cursor:pointer;
-    transition:transform .15s ease, box-shadow .15s ease;
-    }
-    .brand-tile:hover{
-    transform:translateY(-3px);
-    box-shadow:0 6px 16px rgba(0,0,0,.08);
-    }
-    .brand-tile .icon{font-size:30px;}
-
-
-    .chip-row{
-    display:flex;
-    flex-wrap:wrap;
-    gap:10px;
-    margin:24px 0;
-    }
-    .chip{
-    background:var(--chip);
-    border:1px solid var(--line);
-    border-radius:999px;
-    padding:9px 18px;
-    font-size:13.5px;
-    font-weight:600;
-    cursor:pointer;
-    transition:background .15s ease;
-    }
-    .chip:hover, .chip.active{
-    background:var(--gold);
-    color:#fff;
-    border-color:var(--gold);
-    }
-
-    .price-filter{
-    margin:24px 0 32px;
-    }
-    .price-filter input[type=range]{
-    width:100%;
-    accent-color:var(--gold-dark);
-    }
-    .price-filter .range-labels{
-    text-align:center;
-    font-weight:700;
-    margin-top:8px;
-    font-size:15px;
-    }
-
-
-    .product-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fill, minmax(200px, 1fr));
-    gap:18px;
-    }
-    .product-card{
-    background:var(--card);
-    border:1px solid var(--line);
-    border-radius:var(--radius);
-    overflow:hidden;
-    display:flex;
-    flex-direction:column;
-    transition:box-shadow .2s ease, transform .2s ease;
-    }
-    .product-card:hover{
-    box-shadow:0 10px 24px rgba(0,0,0,.08);
-    transform:translateY(-2px);
-    }
-    .product-card .img-wrap{
-    aspect-ratio:1/1;
-    background:#f6f6f6;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    overflow:hidden;
-    }
-    .product-card .img-wrap img{
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    }
-    .product-info{
-    padding:14px;
-    display:flex;
-    flex-direction:column;
-    gap:8px;
-    flex:1;
-    }
-    .price-row{
-    display:flex;
-    align-items:baseline;
-    gap:8px;
-    }
-    .price-now{
-    color:var(--gold-dark);
-    font-weight:800;
-    font-size:17px;
-    }
-    .price-was{
-    color:#b3b3b3;
-    text-decoration:line-through;
-    font-size:13px;
-    }
-    .product-title{
-    font-size:14px;
-    font-weight:600;
-    color:var(--ink);
-    line-height:1.35;
-    min-height:38px;
-    }
-    .add-cart{
-    margin-top:auto;
-    background:none;
-    border:none;
-    color:var(--gold-dark);
-    font-weight:700;
-    font-size:13.5px;
-    text-align:left;
-    padding:0;
-    cursor:pointer;
-    }
-    .add-cart:hover{text-decoration:underline;}
-
-
-    .chat-fab{
-    position:fixed;
-    right:24px;
-    bottom:24px;
-    background:#2196f3;
-    width:52px;
-    height:52px;
-    border-radius:50%;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    box-shadow:0 6px 18px rgba(33,150,243,.4);
-    color:#fff;
-    cursor:pointer;
-    z-index:50;
-    }
-
-
-    @media (max-width: 900px){
-    .header-inner{gap:14px;}
-    .logo-kh{font-size:22px;}
-    .nav-inner{gap:18px; font-size:14px;}
-    }
-
-@media (max-width: 700px){
-  header{padding:12px 16px;}
-  .header-inner{
-    display:grid;
-    grid-template-columns:1fr auto;
-    align-items:center;
-  }
-  .search-wrap{
-    order:3;
-    flex-basis:100%;
-    width:100%;
-  }
-  nav{position:relative;}
-  .nav-toggle{
-    display:flex;
-    align-items:center;
-    gap:8px;
-    width:100%;
-    background:none;
-    border:none;
-    padding:12px 16px;
-    font-weight:700;
-    font-size:14px;
-    cursor:pointer;
-    color:var(--ink);
-  }
-  .nav-inner{
-    display:none;
-    flex-direction:column;
-    gap:2px;
-    padding:0 16px 12px;
-  }
-  .nav-inner.open{display:flex;}
-  .nav-inner a{
-    padding:10px 4px;
-    border-bottom:1px solid var(--line);
-    width:100%;
-  }
-  main{padding:16px;}
-  .brand-tile{grid-auto-columns:96px; width:96px;}
-  .chip{padding:8px 14px; font-size:12.5px;}
-  .product-grid{
-    grid-template-columns:repeat(2, 1fr);
-    gap:12px;
-  }
-  .product-title{font-size:13px; min-height:34px;}
-  .price-now{font-size:15px;}
-}
-
-@media (max-width: 420px){
-  .logo-kh{font-size:19px;}
-  .logo-sub{font-size:9px;}
-  .header-icons{gap:14px;}
-  .product-grid{grid-template-columns:repeat(2, 1fr); gap:10px;}
-}
- </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Angkor Mass Store</title>
+  <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
 
-<div class="topbar"></div>
+  <div class="topbar"></div>
 
-<header>
-  <div class="header-inner">
-    <a class="logo" href="#">
-      <span class="logo-kh">អង្គរមាស</span>
-      <span class="logo-sub">ផ្សារទំនិញ</span>
-    </a>
+  <header>
+    <div class="header-inner">
+      <a class="logo" href="#">
+        <span class="logo-kh">អង្គរមាស</span>
+        <span class="logo-sub">ផ្សារទំនិញ</span>
+      </a>
 
-    <div class="search-wrap">
-      <div class="search-box">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input type="text" placeholder="Search for products...">
+      <div class="search-wrap">
+        <div class="search-box">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input type="text" id="searchInput" placeholder="Search for products...">
+        </div>
+      </div>
+
+      <div class="header-icons">
+        <button aria-label="cart" class="cart-btn">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+          </svg>
+        </button>
+        <button aria-label="account">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+          </svg>
+        </button>
       </div>
     </div>
+  </header>
 
-    <div class="header-icons">
-      <button aria-label="cart">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-      </button>
-      <button aria-label="account">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-      </button>
+  <nav>
+    <div class="nav-inner">
+      <a href="#">Home</a>
+      <a href="#">Brands ▾</a>
+      <a href="#">Smartphone ▾</a>
+      <a href="#">Tablet ▾</a>
+      <a href="#">Watch ▾</a>
+      <a href="#">Computer ▾</a>
+      <a href="#">Accessories ▾</a>
     </div>
+  </nav>
+
+  <main>
+    <h2 class="section-title">Choose your favorite brands</h2>
+    <div class="brand-scroll">
+      <div class="brand-tile active" data-brand="all">All Brands</div>
+      <div class="brand-tile" data-brand="apple">Apple</div>
+      <div class="brand-tile" data-brand="samsung" style="color:#000;">SAMSUNG</div>
+      <div class="brand-tile" data-brand="oppo" style="color:#0a8a3f;">OPPO</div>
+      <div class="brand-tile" data-brand="huawei" style="color:#c8102e;">HUAWEI</div>
+    </div>
+
+    <!-- Product Grid Container -->
+    <div class="product-grid" id="productGrid">
+
+      <!-- Card 1 -->
+      <div class="product-card" data-id="s26-ultra" data-brand="samsung">
+        <div class="img-wrap">
+          <span class="badge-tag">New</span>
+          <img src="https://i.pinimg.com/736x/cc/2d/92/cc2d92241e3acc4d4a570e4b52746fb8.jpg" alt="Galaxy S26 Ultra">
+        </div>
+        <div class="product-info">
+          <span class="brand-title">Samsung</span>
+          <h3 class="product-name">Galaxy S26 Ultra</h3>
+          <div class="option-group">
+            <button class="opt-btn active" data-storage="256GB" data-price="1199" data-was="1599">256GB</button>
+            <button class="opt-btn" data-storage="512GB" data-price="1399" data-was="1599">512GB</button>
+            <button class="opt-btn" data-storage="1TB" data-price="1599" data-was="1599">1TB</button>
+          </div>
+          <div class="price-row">
+            <span class="price-now">$1,199</span>
+            <span class="price-was">$1,599</span>
+          </div>
+          <button class="add-cart-btn">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="product-card" data-id="i15-promax" data-brand="apple">
+        <div class="img-wrap">
+          <span class="badge-tag">New</span>
+          <img src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-15-pro-finish-select-202309-6-7inch-naturaltitanium?wid=512&hei=512&fmt=p-jpg" alt="iPhone 15 Pro Max">
+        </div>
+        <div class="product-info">
+          <span class="brand-title">Apple</span>
+          <h3 class="product-name">iPhone 15 Pro Max</h3>
+          <div class="option-group">
+            <button class="opt-btn active" data-storage="256GB" data-price="1299" data-was="1399">256GB</button>
+            <button class="opt-btn" data-storage="512GB" data-price="1499" data-was="1399">512GB</button>
+            <button class="opt-btn" data-storage="1TB" data-price="1699" data-was="1399">1TB</button>
+          </div>
+          <div class="price-row">
+            <span class="price-now">$1,299</span>
+            <span class="price-was">$1,399</span>
+          </div>
+          <button class="add-cart-btn">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="product-card" data-id="pura-80" data-brand="huawei">
+        <div class="img-wrap">
+          <span class="badge-tag">New</span>
+          <img src="https://i.pinimg.com/736x/56/05/ee/5605ee5743f1ae6c5c245cc3fe03f076.jpg" alt="Huawei Pura 80 Pro">
+        </div>
+        <div class="product-info">
+          <span class="brand-title">Huawei</span>
+          <h3 class="product-name">Huawei Pura 80 Pro</h3>
+          <div class="option-group">
+            <button class="opt-btn active" data-storage="256GB" data-price="999" data-was="1299">256GB</button>
+            <button class="opt-btn" data-storage="512GB" data-price="1199" data-was="1299">512GB</button>
+          </div>
+          <div class="price-row">
+            <span class="price-now">$999</span>
+            <span class="price-was">$1,299</span>
+          </div>
+          <button class="add-cart-btn">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="product-card" data-id="oppo-x7" data-brand="oppo">
+        <div class="img-wrap">
+          <span class="badge-tag">New</span>
+          <img src="https://i.pinimg.com/1200x/e1/20/8c/e1208cb36add77ca73853236f2f26a70.jpg" alt="OPPO Find X7 Ultra">
+        </div>
+        <div class="product-info">
+          <span class="brand-title">Oppo</span>
+          <h3 class="product-name">OPPO Find X7 Ultra</h3>
+          <div class="option-group">
+            <button class="opt-btn active" data-storage="1TB" data-price="950" data-was="1200">1TB</button>
+          </div>
+          <div class="price-row">
+            <span class="price-now">$950</span>
+            <span class="price-was">$1,200</span>
+          </div>
+          <button class="add-cart-btn">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="product-card" data-id="ipad-m4" data-brand="apple">
+        <div class="img-wrap">
+          <span class="badge-tag">New</span>
+          <img src="https://i.pinimg.com/1200x/5b/23/53/5b2353e578f90e60f16de47b77f655b5.jpg" alt="iPad Pro M4">
+        </div>
+        <div class="product-info">
+          <span class="brand-title">Apple</span>
+          <h3 class="product-name">iPad Pro M4</h3>
+          <div class="option-group">
+            <button class="opt-btn" data-storage="256GB" data-price="650" data-was="800">256GB</button>
+            <button class="opt-btn active" data-storage="1TB" data-price="750" data-was="800">1TB</button>
+          </div>
+          <div class="price-row">
+            <span class="price-now">$750</span>
+            <span class="price-was">$800</span>
+          </div>
+          <button class="add-cart-btn">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="product-card" data-id="i17-promax" data-brand="apple">
+        <div class="img-wrap">
+          <span class="badge-tag">New</span>
+          <img src="https://i.pinimg.com/736x/8e/f8/be/8ef8bee4bb6f355520f78899ab23cc83.jpg" alt="iPhone 17 Pro Max">
+        </div>
+        <div class="product-info">
+          <span class="brand-title">Apple</span>
+          <h3 class="product-name">iPhone 17 Pro Max</h3>
+          <div class="option-group">
+            <button class="opt-btn active" data-storage="256GB" data-price="1499" data-was="1799">256GB</button>
+            <button class="opt-btn" data-storage="512GB" data-price="1699" data-was="1799">512GB</button>
+            <button class="opt-btn" data-storage="1TB" data-price="1899" data-was="1799">1TB</button>
+          </div>
+          <div class="price-row">
+            <span class="price-now">$1,499</span>
+            <span class="price-was">$1,799</span>
+          </div>
+          <button class="add-cart-btn">Add to Cart</button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-col">
+        <h3>អង្គរមាស</h3>
+        <p>ហាងលក់ទូរស័ព្ទ និងឧបករណ៍អេឡិចត្រូនិចឈានមុខគេដែលមានទំនុកចិត្តខ្ពស់។</p>
+      </div>
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <a href="#">Home</a>
+        <a href="#">Brands</a>
+        <a href="#">Promotions</a>
+        <a href="#">Contact Us</a>
+      </div>
+      <div class="footer-col">
+        <h3>Contact Us</h3>
+        <p>📍 Phnom Penh, Cambodia</p>
+        <p>📞 +855 12 345 678</p>
+        <p>✉️ info@angkormass.com</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Angkor Mass Store. All rights reserved.
+    </div>
+  </footer>
+
+  <div class="chat-fab" aria-label="chat">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+      <path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>
+    </svg>
   </div>
-</header>
 
-<nav>
-  <button class="nav-toggle" id="navToggle">
-    ☰ Menu
-  </button>
-  <div class="nav-inner" id="navInner">
-    <a href="#">Home</a>
-    <a href="#">Brands ▾</a>
-    <a href="#">Smartphone ▾</a>
-    <a href="#">Tablet ▾</a>
-    <a href="#">Watch ▾</a>
-    <a href="#">Computer ▾</a>
-    <a href="#">Accessories ▾</a>
-    <a href="#">2nd Hand ▾</a>
-  </div>
-</nav>
-
-<main>
-  <h2 class="section-title">Choose your favorite brands.</h2>
-  <div class="brand-scroll">
-    <div class="brand-tile"><span class="icon"></span>iPhone</div>
-    <div class="brand-tile"><span class="icon"></span>iPad</div>
-    <div class="brand-tile"><span class="icon"></span>Apple Watch</div>
-    <div class="brand-tile"><span class="icon" style="font-weight:900;">SAMSUNG</span></div>
-    <div class="brand-tile"><span class="icon" style="color:#0a8a3f;">oppo</span></div>
-    <div class="brand-tile" style="background:#ffcc33;"><span class="icon">realme</span></div>
-    <div class="brand-tile"><span class="icon" style="color:#4a3aff;">vivo</span></div>
-    <div class="brand-tile"><span class="icon" style="color:#ff6900;">MI</span> xiaomi</div>
-    <div class="brand-tile"><span class="icon" style="color:#c8102e;">HUAWEI</span></div>
-  </div>
-
-
-  <div class="product-grid" id="productGrid">
-    <!-- product cards injected by script.js -->
-  </div>
-</main>
-
-<div class="chat-fab" aria-label="chat">
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
-</div>
-
-<script src="script.js"></script>
+  
 </body>
+    <script src="script.js"></script>
 </html>
