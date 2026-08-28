@@ -8,227 +8,29 @@
 </head>
 <body>
 
-  <div class="topbar"></div>
-
+  <!-- Navigation Bar (Link ទៅទំព័រផ្សេងៗ) -->
   <header>
     <div class="header-inner">
-      <a class="logo" href="#">
-        <span class="logo-kh">អង្គរមាស</span>
-        <span class="logo-sub">ផ្សារទំនិញ</span>
-      </a>
-
-      <div class="search-wrap">
-        <div class="search-box">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
-          </svg>
-          <input type="text" id="searchInput" placeholder="Search for products...">
-        </div>
-      </div>
-
+      <a class="logo" href="index.html"><span class="logo-kh">Market Phone</span></a>
       <div class="header-icons">
-        <button aria-label="cart" class="cart-btn">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
-          </svg>
-        </button>
-        <button aria-label="account">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
-          </svg>
-        </button>
+        <a href="wishlist.html">❤️ Wishlist</a>
+        <a href="orders.html">📦 Orders</a>
+        <a href="login.html">👤 Login</a>
       </div>
     </div>
   </header>
 
-  <nav>
-    <div class="nav-inner">
-      <a href="#">Home</a>
-      <a href="#">Brands ▾</a>
-      <a href="#">Smartphone ▾</a>
-      <a href="#">Tablet ▾</a>
-      <a href="#">Watch ▾</a>
-      <a href="#">Computer ▾</a>
-      <a href="#">Accessories ▾</a>
-    </div>
-  </nav>
-
   <main>
-    <h2 class="section-title">Choose your favorite brands</h2>
-    <div class="brand-scroll">
-      <div class="brand-tile active" data-brand="all">All Brands</div>
-      <div class="brand-tile" data-brand="apple">Apple</div>
-      <div class="brand-tile" data-brand="samsung" style="color:#000;">SAMSUNG</div>
-      <div class="brand-tile" data-brand="oppo" style="color:#0a8a3f;">OPPO</div>
-      <div class="brand-tile" data-brand="huawei" style="color:#c8102e;">HUAWEI</div>
-    </div>
-
-    <!-- Product Grid Container -->
-    <div class="product-grid" id="productGrid">
-
-      <!-- Card 1 -->
-      <div class="product-card" data-id="s26-ultra" data-brand="samsung">
-        <div class="img-wrap">
-          <span class="badge-tag">New</span>
-          <img src="https://i.pinimg.com/736x/cc/2d/92/cc2d92241e3acc4d4a570e4b52746fb8.jpg" alt="Galaxy S26 Ultra">
-        </div>
-        <div class="product-info">
-          <span class="brand-title">Samsung</span>
-          <h3 class="product-name">Galaxy S26 Ultra</h3>
-          <div class="option-group">
-            <button class="opt-btn active" data-storage="256GB" data-price="1199" data-was="1599">256GB</button>
-            <button class="opt-btn" data-storage="512GB" data-price="1399" data-was="1599">512GB</button>
-            <button class="opt-btn" data-storage="1TB" data-price="1599" data-was="1599">1TB</button>
-          </div>
-          <div class="price-row">
-            <span class="price-now">$1,199</span>
-            <span class="price-was">$1,599</span>
-          </div>
-          <button class="add-cart-btn">Add to Cart</button>
-        </div>
-      </div>
-
-      <!-- Card 2 -->
-      <div class="product-card" data-id="i15-promax" data-brand="apple">
-        <div class="img-wrap">
-          <span class="badge-tag">New</span>
-          <img src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-15-pro-finish-select-202309-6-7inch-naturaltitanium?wid=512&hei=512&fmt=p-jpg" alt="iPhone 15 Pro Max">
-        </div>
-        <div class="product-info">
-          <span class="brand-title">Apple</span>
-          <h3 class="product-name">iPhone 15 Pro Max</h3>
-          <div class="option-group">
-            <button class="opt-btn active" data-storage="256GB" data-price="1299" data-was="1399">256GB</button>
-            <button class="opt-btn" data-storage="512GB" data-price="1499" data-was="1399">512GB</button>
-            <button class="opt-btn" data-storage="1TB" data-price="1699" data-was="1399">1TB</button>
-          </div>
-          <div class="price-row">
-            <span class="price-now">$1,299</span>
-            <span class="price-was">$1,399</span>
-          </div>
-          <button class="add-cart-btn">Add to Cart</button>
-        </div>
-      </div>
-
-      <!-- Card 3 -->
-      <div class="product-card" data-id="pura-80" data-brand="huawei">
-        <div class="img-wrap">
-          <span class="badge-tag">New</span>
-          <img src="https://i.pinimg.com/736x/56/05/ee/5605ee5743f1ae6c5c245cc3fe03f076.jpg" alt="Huawei Pura 80 Pro">
-        </div>
-        <div class="product-info">
-          <span class="brand-title">Huawei</span>
-          <h3 class="product-name">Huawei Pura 80 Pro</h3>
-          <div class="option-group">
-            <button class="opt-btn active" data-storage="256GB" data-price="999" data-was="1299">256GB</button>
-            <button class="opt-btn" data-storage="512GB" data-price="1199" data-was="1299">512GB</button>
-          </div>
-          <div class="price-row">
-            <span class="price-now">$999</span>
-            <span class="price-was">$1,299</span>
-          </div>
-          <button class="add-cart-btn">Add to Cart</button>
-        </div>
-      </div>
-
-      <!-- Card 4 -->
-      <div class="product-card" data-id="oppo-x7" data-brand="oppo">
-        <div class="img-wrap">
-          <span class="badge-tag">New</span>
-          <img src="https://i.pinimg.com/1200x/e1/20/8c/e1208cb36add77ca73853236f2f26a70.jpg" alt="OPPO Find X7 Ultra">
-        </div>
-        <div class="product-info">
-          <span class="brand-title">Oppo</span>
-          <h3 class="product-name">OPPO Find X7 Ultra</h3>
-          <div class="option-group">
-            <button class="opt-btn active" data-storage="1TB" data-price="950" data-was="1200">1TB</button>
-          </div>
-          <div class="price-row">
-            <span class="price-now">$950</span>
-            <span class="price-was">$1,200</span>
-          </div>
-          <button class="add-cart-btn">Add to Cart</button>
-        </div>
-      </div>
-
-      <!-- Card 5 -->
-      <div class="product-card" data-id="ipad-m4" data-brand="apple">
-        <div class="img-wrap">
-          <span class="badge-tag">New</span>
-          <img src="https://i.pinimg.com/1200x/5b/23/53/5b2353e578f90e60f16de47b77f655b5.jpg" alt="iPad Pro M4">
-        </div>
-        <div class="product-info">
-          <span class="brand-title">Apple</span>
-          <h3 class="product-name">iPad Pro M4</h3>
-          <div class="option-group">
-            <button class="opt-btn" data-storage="256GB" data-price="650" data-was="800">256GB</button>
-            <button class="opt-btn active" data-storage="1TB" data-price="750" data-was="800">1TB</button>
-          </div>
-          <div class="price-row">
-            <span class="price-now">$750</span>
-            <span class="price-was">$800</span>
-          </div>
-          <button class="add-cart-btn">Add to Cart</button>
-        </div>
-      </div>
-
-      <!-- Card 6 -->
-      <div class="product-card" data-id="i17-promax" data-brand="apple">
-        <div class="img-wrap">
-          <span class="badge-tag">New</span>
-          <img src="https://i.pinimg.com/736x/8e/f8/be/8ef8bee4bb6f355520f78899ab23cc83.jpg" alt="iPhone 17 Pro Max">
-        </div>
-        <div class="product-info">
-          <span class="brand-title">Apple</span>
-          <h3 class="product-name">iPhone 17 Pro Max</h3>
-          <div class="option-group">
-            <button class="opt-btn active" data-storage="256GB" data-price="1499" data-was="1799">256GB</button>
-            <button class="opt-btn" data-storage="512GB" data-price="1699" data-was="1799">512GB</button>
-            <button class="opt-btn" data-storage="1TB" data-price="1899" data-was="1799">1TB</button>
-          </div>
-          <div class="price-row">
-            <span class="price-now">$1,499</span>
-            <span class="price-was">$1,799</span>
-          </div>
-          <button class="add-cart-btn">Add to Cart</button>
-        </div>
-      </div>
-
-    </div>
+    <!-- Container សម្រាប់ render ទិន្នន័យពី JavaScript -->
+    <div class="product-grid" id="productGrid"></div>
   </main>
 
-  <footer>
-    <div class="footer-inner">
-      <div class="footer-col">
-        <h3>អង្គរមាស</h3>
-        <p>ហាងលក់ទូរស័ព្ទ និងឧបករណ៍អេឡិចត្រូនិចឈានមុខគេដែលមានទំនុកចិត្តខ្ពស់។</p>
-      </div>
-      <div class="footer-col">
-        <h3>Quick Links</h3>
-        <a href="#">Home</a>
-        <a href="#">Brands</a>
-        <a href="#">Promotions</a>
-        <a href="#">Contact Us</a>
-      </div>
-      <div class="footer-col">
-        <h3>Contact Us</h3>
-        <p>📍 Phnom Penh, Cambodia</p>
-        <p>📞 +855 12 345 678</p>
-        <p>✉️ info@angkormass.com</p>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      &copy; 2026 Angkor Mass Store. All rights reserved.
-    </div>
-  </footer>
-
-  <div class="chat-fab" aria-label="chat">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
-      <path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>
-    </svg>
-  </div>
-
-  
+  <!-- Script Files ត្រូវដាក់មុន </body> -->
+  <script src="../js/app.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/products.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/wishlist.js"></script>
+  <script src="../js/orders.js"></script>
 </body>
-    <script src="script.js"></script>
 </html>
