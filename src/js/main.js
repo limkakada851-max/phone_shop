@@ -1,37 +1,23 @@
 /* ============================================================
-   main.js — Event listeners & UI Handlers
+   main.js — Site-wide event delegation
    ============================================================ */
 
-function triggerAuthModal(e) {
-  if (e) e.preventDefault();
-  if (typeof isLoggedIn === 'function' && isLoggedIn()) {
-    const user = getCurrentUser();
-    if (confirm(`Logged in as ${user.name || 'User'}. Do you want to logout?`)) {
-      logoutUser();
+// Live Search Input Delegation (works on any page with #productGrid)
+document.addEventListener('input', function (e) {
+  if (e.target && e.target.id === 'searchInput') {
+    if (typeof catalogState !== 'undefined' && typeof refreshCatalog === 'function') {
+      catalogState.query = e.target.value;
+      if (document.getElementById('productGrid')) refreshCatalog();
     }
-  } else if (typeof openAuthModal === 'function') {
-    openAuthModal('login');
-  } else {
-    alert('auth.js file is not loaded properly. Please check script paths!');
-  }
-}
-
-// Global Click Delegation
-document.addEventListener('click', function (e) {
-  const userBtn = e.target.closest('#userAccountBtn');
-  if (userBtn) {
-    triggerAuthModal(e);
   }
 });
 
-// Live Search Input Delegation
-document.addEventListener('input', function (e) {
-  if (e.target && e.target.id === 'searchInput') {
-    if (typeof handleSearchInput === 'function') {
-      handleSearchInput(e);
-    } else if (typeof catalogState !== 'undefined' && typeof refreshCatalog === 'function') {
-      catalogState.query = e.target.value;
-      refreshCatalog();
+// Pressing Enter in the header search on any page jumps to the product grid on Home
+document.addEventListener('keydown', function (e) {
+  if (e.target && e.target.id === 'searchInput' && e.key === 'Enter') {
+    if (!document.getElementById('productGrid')) {
+      const q = e.target.value;
+      window.location.href = 'index.html?q=' + encodeURIComponent(q) + '#products';
     }
   }
 });
