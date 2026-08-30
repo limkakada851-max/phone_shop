@@ -8,22 +8,214 @@
 </head>
 <body>
 
+  <div class="topbar"></div>
+
+  <header>
+    <div class="header-inner">
+      <a class="logo" href="index.html"><span class="logo-kh">Market Phone</span></a>
+      <div class="header-icons">
+        <span class="nav-admin-badge">Admin Panel</span>
+      </div>
+    </div>
+  </header>
+
+  <nav>
+    <button class="nav-toggle" id="navToggleBtn">☰ Menu</button>
+    <div class="nav-inner"></div>
+  </nav>
+
   <main>
-    <div class="admin-shell">
+    <div class="page-header">
+      <h1>Admin Dashboard</h1>
+      <p>Manage products, orders, users and view store performance</p>
+    </div>
+
+    <div class="admin-shell" id="adminMainWrap">
       <div class="admin-sidebar">
         <button data-tab="dashboard" class="active">📊 Dashboard</button>
-        <button data-tab="products">📦 Products</button>
+        <button data-tab="products">📦 Products Management</button>
         <button data-tab="orders">🧾 Orders</button>
         <button data-tab="users">👥 Users</button>
       </div>
-      <div class="admin-main" id="adminMain"></div>
+
+      <div class="admin-main">
+
+        <!-- ===================== DASHBOARD ===================== -->
+        <div class="admin-tab-panel active" data-tab-panel="dashboard">
+          <div class="admin-panel-head"><h2>Store Overview</h2></div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span class="stat-icon">📦</span>
+              <span class="stat-label">Total Products</span>
+              <span class="stat-value" id="statTotalProducts">0</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-icon">👥</span>
+              <span class="stat-label">Total Users</span>
+              <span class="stat-value" id="statTotalUsers">0</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-icon">🧾</span>
+              <span class="stat-label">Total Orders</span>
+              <span class="stat-value" id="statTotalOrders">0</span>
+            </div>
+            <div class="stat-card good">
+              <span class="stat-icon">💰</span>
+              <span class="stat-label">Total Sales</span>
+              <span class="stat-value" id="statTotalSales">$0</span>
+            </div>
+            <div class="stat-card warn">
+              <span class="stat-icon">⏳</span>
+              <span class="stat-label">Pending Orders</span>
+              <span class="stat-value" id="statPendingOrders">0</span>
+            </div>
+            <div class="stat-card good">
+              <span class="stat-icon">✅</span>
+              <span class="stat-label">Completed Orders</span>
+              <span class="stat-value" id="statCompletedOrders">0</span>
+            </div>
+            <div class="stat-card warn">
+              <span class="stat-icon">⚠️</span>
+              <span class="stat-label">Low Stock</span>
+              <span class="stat-value" id="statLowStock">0</span>
+            </div>
+            <div class="stat-card danger">
+              <span class="stat-icon">🚫</span>
+              <span class="stat-label">Out of Stock</span>
+              <span class="stat-value" id="statOutOfStock">0</span>
+            </div>
+          </div>
+
+          <div class="admin-panel-head"><h2>Sales Statistics</h2></div>
+          <div class="sales-stats-grid">
+            <div class="stat-card good">
+              <span class="stat-label">Total Revenue</span>
+              <span class="stat-value" id="salesTotalRevenue">$0</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Total Orders</span>
+              <span class="stat-value" id="salesTotalOrders">0</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Products Sold</span>
+              <span class="stat-value" id="salesTotalUnits">0</span>
+            </div>
+            <div class="stat-card good">
+              <span class="stat-label">Completed</span>
+              <span class="stat-value" id="salesCompletedOrders">0</span>
+            </div>
+            <div class="stat-card warn">
+              <span class="stat-label">Pending</span>
+              <span class="stat-value" id="salesPendingOrders">0</span>
+            </div>
+            <div class="stat-card danger">
+              <span class="stat-label">Cancelled</span>
+              <span class="stat-value" id="salesCancelledOrders">0</span>
+            </div>
+          </div>
+          <div class="stat-card" style="max-width:400px;">
+            <span class="stat-icon">🏆</span>
+            <span class="stat-label">Best Selling Product</span>
+            <span class="stat-value" id="salesBestSeller" style="font-size:17px;">None yet</span>
+          </div>
+        </div>
+
+        <!-- ===================== PRODUCTS ===================== -->
+        <div class="admin-tab-panel" data-tab-panel="products">
+          <div class="admin-panel-head">
+            <h2>Products Management</h2>
+            <button class="btn-add-product" id="addProductBtn">+ Add New Product</button>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr><th>Image</th><th>Brand</th><th>Model</th><th>Price</th><th>Stock</th><th>Status</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="adminProductsTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ===================== ORDERS ===================== -->
+        <div class="admin-tab-panel" data-tab-panel="orders">
+          <div class="admin-panel-head"><h2>Order Management</h2></div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr><th>Order</th><th>Customer</th><th>Items</th><th>Payment</th><th>Total</th><th>Status</th></tr>
+              </thead>
+              <tbody id="adminOrdersTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ===================== USERS ===================== -->
+        <div class="admin-tab-panel" data-tab-panel="users">
+          <div class="admin-panel-head"><h2>Registered Users</h2></div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead><tr><th>Name</th><th>Email</th><th>Role</th></tr></thead>
+              <tbody id="adminUsersTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
     </div>
   </main>
+
+  <!-- Add / Edit Product Modal -->
+  <div class="modal-overlay" id="productFormModal">
+    <div class="modal-card">
+      <button class="close-modal-btn" id="pfCloseBtn">&times;</button>
+      <div class="modal-header">
+        <div><h3 id="pfModalTitle">Add New Product</h3></div>
+      </div>
+      <form id="productForm">
+        <div class="modal-body">
+          <input type="hidden" id="pfId">
+          <div class="product-form-grid">
+            <div class="form-group"><label>Brand *</label><input type="text" id="pfBrand" required></div>
+            <div class="form-group"><label>Model *</label><input type="text" id="pfModel" required></div>
+            <div class="form-group"><label>Category</label><input type="text" id="pfCategory" placeholder="Smartphone"></div>
+            <div class="form-group"><label>Price ($) *</label><input type="number" id="pfPrice" min="1" step="0.01" required></div>
+            <div class="form-group"><label>Discount (%)</label><input type="number" id="pfDiscount" min="0" max="90" placeholder="0"></div>
+            <div class="form-group"><label>RAM</label><input type="text" id="pfRam" placeholder="8GB"></div>
+            <div class="form-group full"><label>Storage Options (comma separated)</label><input type="text" id="pfStorage" placeholder="128GB, 256GB, 512GB"></div>
+            <div class="form-group full"><label>Colors (comma separated)</label><input type="text" id="pfColors" placeholder="Black, White, Blue"></div>
+            <div class="form-group full"><label>Image URL</label><input type="text" id="pfImage" placeholder="https://..."></div>
+            <div class="form-group full"><label>Description</label><textarea id="pfDescription" rows="3"></textarea></div>
+            <div class="form-group"><label>Stock *</label><input type="number" id="pfStock" min="0" required></div>
+            <div class="form-group">
+              <label>&nbsp;</label>
+              <label style="display:flex; align-items:center; gap:8px; font-weight:500;">
+                <input type="checkbox" id="pfIsNew" style="width:auto;"> Mark as New
+              </label>
+              <label style="display:flex; align-items:center; gap:8px; font-weight:500; margin-top:6px;">
+                <input type="checkbox" id="pfIsFeatured" style="width:auto;"> Mark as Featured
+              </label>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-cancel" id="pfCancelBtn">Cancel</button>
+          <button type="submit" class="btn-confirm">Save Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-bottom">&copy; 2026 Angkor Mass Store. All rights reserved.</div>
+  </footer>
 
   <script src="../js/app.js"></script>
   <script src="../js/auth.js"></script>
   <script src="../js/products.js"></script>
+  <script src="../js/cart.js"></script>
   <script src="../js/orders.js"></script>
   <script src="../js/admin.js"></script>
+  <script src="../js/main.js"></script>
 </body>
 </html>

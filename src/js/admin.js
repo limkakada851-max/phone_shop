@@ -1,312 +1,332 @@
 /* ============================================================
-   admin.js — Admin dashboard: stats, product CRUD table + modal
-   form, order management table, read-only user list.
+   admin.js — Admin Dashboard, CRUD, Sales Analytics & Orders
    ============================================================ */
 
-let adminTab = 'dashboard';
-
 function initAdminPage() {
+  // Requirement 9: Strict Route protection
   if (!requireAdmin()) return;
 
-  const hash = window.location.hash.replace('#', '');
-  if (['dashboard', 'products', 'orders', 'users'].includes(hash)) adminTab = hash;
+  initAdminTabs();
+  renderDashboardStats();
+  renderSalesStatistics();
+  renderAdminProductsTable();
+  renderAdminOrdersTable();
+  renderAdminUsersTable();
+  initProductModal();
+}
 
-  document.querySelectorAll('.admin-sidebar button').forEach(btn => {
+/* ============================================================
+   TAB SWITCHING
+   ============================================================ */
+function initAdminTabs() {
+  const buttons = document.querySelectorAll('.admin-sidebar [data-tab]');
+  const panels = document.querySelectorAll('.admin-tab-panel');
+  if (!buttons.length) return;
+
+  function activate(tabName) {
+    buttons.forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
+    panels.forEach(p => p.classList.toggle('active', p.dataset.tabPanel === tabName));
+  }
+
+  buttons.forEach(btn => {
     btn.addEventListener('click', () => {
-      adminTab = btn.dataset.tab;
-      window.location.hash = adminTab;
-      renderAdminTab();
+      activate(btn.dataset.tab);
+      history.replaceState(null, '', '#' + btn.dataset.tab);
     });
   });
 
-  renderAdminTab();
+  const hashTab = window.location.hash.replace('#', '');
+  activate(hashTab && document.querySelector(`[data-tab="${hashTab}"]`) ? hashTab : 'dashboard');
 }
 
-function renderAdminTab() {
-  document.querySelectorAll('.admin-sidebar button').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.tab === adminTab);
-  });
-  const main = document.getElementById('adminMain');
-  if (!main) return;
-
-  if (adminTab === 'dashboard') renderAdminDashboard(main);
-  else if (adminTab === 'products') renderAdminProducts(main);
-  else if (adminTab === 'orders') renderAdminOrders(main);
-  else if (adminTab === 'users') renderAdminUsers(main);
-}
-
-/* ---------- Dashboard ---------- */
-function renderAdminDashboard(main) {
+/* ============================================================
+   REQUIREMENT 10 & 14: DYNAMIC DASHBOARD & SALES STATISTICS
+   ============================================================ */
+function renderDashboardStats() {
   const products = loadProducts();
   const orders = loadOrders();
   const users = getUsers();
-  const revenue = orders.filter(o => o.status !== 'Cancelled').reduce((s, o) => s + o.total, 0);
-  const lowStock = products.filter(p => p.stock > 0 && p.stock <= 3).length;
-  const outStock = products.filter(p => p.stock <= 0).length;
 
-  main.innerHTML = `
-    <div class="page-header"><h1>Dashboard</h1><p>Overview of your store performance</p></div>
-    <div class="admin-stats">
-      <div class="stat-card"><div class="num">${products.length}</div><div class="label">Total Products</div></div>
-      <div class="stat-card"><div class="num">${orders.length}</div><div class="label">Total Orders</div></div>
-      <div class="stat-card"><div class="num">${users.filter(u => u.role === 'user').length}</div><div class="label">Registered Users</div></div>
-      <div class="stat-card"><div class="num">${formatPrice(revenue)}</div><div class="label">Total Revenue</div></div>
-      <div class="stat-card"><div class="num">${lowStock}</div><div class="label">Low Stock Items</div></div>
-      <div class="stat-card"><div class="num">${outStock}</div><div class="label">Out of Stock</div></div>
-    </div>
-    <div class="admin-table-wrap">
-      <table class="admin-table">
-        <thead><tr><th>Recent Order</th><th>Customer</th><th>Total</th><th>Status</th><th>Date</th></tr></thead>
-        <tbody>
-          ${orders.slice().sort((a,b)=>b.date-a.date).slice(0, 6).map(o => `
-            <tr>
-              <td>#${o.id}</td>
-              <td>${escapeHtml(o.customerName)}</td>
-              <td>${formatPrice(o.total)}</td>
-              <td><span class="order-status-pill status-${o.status}">${o.status}</span></td>
-              <td>${new Date(o.date).toLocaleDateString()}</td>
-            </tr>
-          `).join('') || '<tr><td colspan="5" style="text-align:center; color:var(--muted);">No orders yet</td></tr>'}
-        </tbody>
-      </table>
-    </div>
-  `;
+  const totalProducts = products.length;
+  const totalUsers = users.filter(u => u.role === 'user').length;
+  const totalOrders = orders.length;
+
+  const validOrders = orders.filter(o => o.status !== 'Cancelled');
+  const completedOrdersList = orders.filter(o => o.status === 'Delivered');
+  const pendingOrdersList = orders.filter(o => o.status === 'Pending');
+
+  const totalSales = validOrders.reduce((sum, o) => sum + o.total, 0);
+
+  const lowStockCount = products.filter(p => p.stock > 0 && p.stock <= 5).length;
+  const outOfStockCount = products.filter(p => p.stock <= 0).length;
+
+  const setEl = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+
+  setEl('statTotalProducts', totalProducts);
+  setEl('statTotalUsers', totalUsers);
+  setEl('statTotalOrders', totalOrders);
+  setEl('statTotalSales', formatPrice(totalSales));
+  setEl('statPendingOrders', pendingOrdersList.length);
+  setEl('statCompletedOrders', completedOrdersList.length);
+  setEl('statLowStock', lowStockCount);
+  setEl('statOutOfStock', outOfStockCount);
 }
 
-/* ---------- Products tab ---------- */
-function renderAdminProducts(main) {
-  const products = loadProducts();
-  main.innerHTML = `
-    <div class="page-header"><h1>Products</h1><p>Manage your product catalog</p></div>
-    <div class="admin-toolbar">
-      <span>${products.length} products</span>
-      <button class="admin-action-btn primary" id="addProductBtn">+ Add Product</button>
-    </div>
-    <div class="admin-table-wrap">
-      <table class="admin-table">
-        <thead><tr><th>Image</th><th>Brand</th><th>Model</th><th>Price</th><th>Stock</th><th>Category</th><th>Actions</th></tr></thead>
-        <tbody>
-          ${products.map(p => `
-            <tr>
-              <td><img src="${p.image || PLACEHOLDER_IMG}" onerror="this.src='${PLACEHOLDER_IMG}'"></td>
-              <td>${escapeHtml(p.brand)}</td>
-              <td>${escapeHtml(p.model)}</td>
-              <td>${formatPrice(getMinStorageOption(p).price)}</td>
-              <td>${p.stock}</td>
-              <td>${escapeHtml(p.category || '-')}</td>
-              <td>
-                <button class="admin-action-btn edit" data-edit="${p.id}">Edit</button>
-                <button class="admin-action-btn delete" data-delete="${p.id}">Delete</button>
-              </td>
-            </tr>
-          `).join('') || '<tr><td colspan="7" style="text-align:center; color:var(--muted);">No products yet</td></tr>'}
-        </tbody>
-      </table>
-    </div>
-  `;
+function renderSalesStatistics() {
+  const orders = loadOrders();
+  const validOrders = orders.filter(o => o.status !== 'Cancelled');
+  const cancelledOrders = orders.filter(o => o.status === 'Cancelled');
+  const completedOrders = orders.filter(o => o.status === 'Delivered');
+  const pendingOrders = orders.filter(o => o.status === 'Pending');
 
-  document.getElementById('addProductBtn').addEventListener('click', () => openProductFormModal(null));
-  main.querySelectorAll('[data-edit]').forEach(btn => {
-    btn.addEventListener('click', () => openProductFormModal(btn.dataset.edit));
-  });
-  main.querySelectorAll('[data-delete]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const product = getProductById(btn.dataset.delete);
-      if (confirm(`Delete "${product.model}"? This cannot be undone.`)) {
-        deleteProduct(btn.dataset.delete);
-        showToast('Product deleted.', 'success');
-        renderAdminProducts(main);
-      }
+  const totalRevenue = validOrders.reduce((sum, o) => sum + o.total, 0);
+
+  let totalUnitsSold = 0;
+  const productSalesMap = {};
+
+  validOrders.forEach(o => {
+    (o.products || []).forEach(item => {
+      totalUnitsSold += item.qty;
+      const key = item.model || 'Unknown Product';
+      productSalesMap[key] = (productSalesMap[key] || 0) + item.qty;
     });
   });
+
+  let bestSellingProduct = 'None yet';
+  let maxQty = 0;
+  for (const [pName, qty] of Object.entries(productSalesMap)) {
+    if (qty > maxQty) {
+      maxQty = qty;
+      bestSellingProduct = `${pName} (${qty} sold)`;
+    }
+  }
+
+  const setEl = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+  setEl('salesTotalRevenue', formatPrice(totalRevenue));
+  setEl('salesTotalOrders', orders.length);
+  setEl('salesTotalUnits', totalUnitsSold);
+  setEl('salesCompletedOrders', completedOrders.length);
+  setEl('salesPendingOrders', pendingOrders.length);
+  setEl('salesCancelledOrders', cancelledOrders.length);
+  setEl('salesBestSeller', bestSellingProduct);
 }
 
-function openProductFormModal(productId) {
-  const isEdit = !!productId;
-  const product = isEdit ? getProductById(productId) : null;
+/* ============================================================
+   REQUIREMENT 11: PRODUCT CRUD & DELETE CONFIRMATION
+   ============================================================ */
+function renderAdminProductsTable() {
+  const tbody = document.getElementById('adminProductsTbody');
+  if (!tbody) return;
 
-  let modal = document.getElementById('productFormModal');
-  if (!modal) {
-    modal = document.createElement('div');
-    modal.id = 'productFormModal';
-    modal.className = 'modal-overlay';
-    modal.innerHTML = `<div class="modal-content wide" id="productFormContent"></div>`;
-    document.body.appendChild(modal);
-    modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+  const products = loadProducts();
+  if (!products.length) {
+    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--text-muted); padding:24px;">No products yet.</td></tr>`;
+    return;
   }
 
-  const storageOptions = product ? product.storageOptions : [{ size: '128GB', price: 0, was: 0 }];
+  tbody.innerHTML = products.map(p => `
+    <tr>
+      <td><img src="${p.image || PLACEHOLDER_IMG}" width="40" height="40" style="object-fit:cover; border-radius:6px;" onerror="this.src='${PLACEHOLDER_IMG}'"></td>
+      <td>${escapeHtml(p.brand)}</td>
+      <td>${escapeHtml(p.model)}</td>
+      <td>${formatPrice(getMinStorageOption(p).price)}</td>
+      <td>${p.stock}</td>
+      <td>${getStockBadgeHtml(p.stock)}</td>
+      <td>
+        <button class="btn-sm" onclick="openProductModal('${p.id}')">Edit</button>
+        <button class="btn-sm btn-danger" onclick="confirmDeleteProduct('${p.id}')">Delete</button>
+      </td>
+    </tr>
+  `).join('');
+}
 
-  document.getElementById('productFormContent').innerHTML = `
-    <button class="close-modal" id="closeProductForm">&times;</button>
-    <h2>${isEdit ? 'Edit Product' : 'Add Product'}</h2>
-    <form id="productForm">
-      <div class="form-row">
-        <div class="form-group"><label>Brand</label><input type="text" id="pfBrand" value="${product ? escapeHtml(product.brand) : ''}" required></div>
-        <div class="form-group"><label>Model</label><input type="text" id="pfModel" value="${product ? escapeHtml(product.model) : ''}" required></div>
-      </div>
-      <div class="form-row">
-        <div class="form-group"><label>Category</label>
-          <select id="pfCategory">
-            ${['Smartphone','Tablet','Watch','Computer','Accessories'].map(c => `<option value="${c}" ${product && product.category === c ? 'selected' : ''}>${c}</option>`).join('')}
-          </select>
-        </div>
-        <div class="form-group"><label>RAM</label><input type="text" id="pfRam" value="${product ? escapeHtml(product.ram || '') : ''}" placeholder="e.g. 8GB"></div>
-      </div>
-      <div class="form-row">
-        <div class="form-group"><label>Stock Quantity</label><input type="number" id="pfStock" min="0" value="${product ? product.stock : 10}" required></div>
-        <div class="form-group"><label>Colors (comma separated)</label><input type="text" id="pfColors" value="${product ? escapeHtml((product.colors||[]).join(', ')) : ''}" placeholder="Black, White, Gold"></div>
-      </div>
-      <div class="form-group"><label>Image URL</label><input type="text" id="pfImage" value="${product ? escapeHtml(product.image || '') : ''}" placeholder="https://..."></div>
-      <div class="form-group">
-        <img id="pfImagePreview" src="${product && product.image ? escapeHtml(product.image) : PLACEHOLDER_IMG}" style="width:80px;height:80px;object-fit:contain;background:#f8f8f8;border-radius:8px;" onerror="this.src='${PLACEHOLDER_IMG}'">
-      </div>
-      <div class="form-group"><label>Description</label><textarea id="pfDescription" rows="3">${product ? escapeHtml(product.description || '') : ''}</textarea></div>
+function confirmDeleteProduct(id) {
+  const product = getProductById(id);
+  if (!product) return;
 
-      <div class="form-group">
-        <label>Storage Options (size / price / original price)</label>
-        <div id="pfStorageList"></div>
-        <button type="button" class="admin-action-btn" id="pfAddStorageRow">+ Add Storage Option</button>
-      </div>
-
-      <div class="form-error" id="productFormError" style="display:none;"></div>
-      <button type="submit" class="auth-submit-btn">${isEdit ? 'Save Changes' : 'Add Product'}</button>
-    </form>
-  `;
-
-  const storageList = document.getElementById('pfStorageList');
-  function addStorageRow(opt) {
-    const row = document.createElement('div');
-    row.className = 'form-row';
-    row.style.marginBottom = '6px';
-    row.innerHTML = `
-      <input type="text" class="pf-storage-size" placeholder="256GB" value="${opt ? escapeHtml(opt.size) : ''}" style="flex:1;padding:8px;border:1px solid #ccc;border-radius:6px;">
-      <input type="number" class="pf-storage-price" placeholder="Price" value="${opt ? opt.price : ''}" style="flex:1;padding:8px;border:1px solid #ccc;border-radius:6px;">
-      <input type="number" class="pf-storage-was" placeholder="Was (optional)" value="${opt && opt.was ? opt.was : ''}" style="flex:1;padding:8px;border:1px solid #ccc;border-radius:6px;">
-      <button type="button" class="admin-action-btn delete" style="flex:0;">✕</button>
-    `;
-    row.querySelector('button').addEventListener('click', () => row.remove());
-    storageList.appendChild(row);
+  // Requirement 11: Confirmation Dialog
+  if (confirm(`Are you sure you want to delete this product: "${product.model}"?`)) {
+    deleteProduct(id);
+    showToast('Product deleted.', 'success');
+    renderDashboardStats();
+    renderAdminProductsTable();
   }
-  storageOptions.forEach(addStorageRow);
-  document.getElementById('pfAddStorageRow').addEventListener('click', () => addStorageRow(null));
+}
 
-  document.getElementById('pfImage').addEventListener('input', function () {
-    document.getElementById('pfImagePreview').src = this.value || PLACEHOLDER_IMG;
-  });
+/* ---------- Add / Edit Product Modal ---------- */
+function initProductModal() {
+  const addBtn = document.getElementById('addProductBtn');
+  if (addBtn) addBtn.addEventListener('click', () => openProductModal(null));
 
-  document.getElementById('closeProductForm').addEventListener('click', () => modal.classList.remove('open'));
+  const form = document.getElementById('productForm');
+  if (!form) return;
 
-  document.getElementById('productForm').addEventListener('submit', function (e) {
+  form.addEventListener('submit', function (e) {
     e.preventDefault();
-    const errorEl = document.getElementById('productFormError');
 
+    const id = document.getElementById('pfId').value || null;
     const brand = document.getElementById('pfBrand').value.trim();
     const model = document.getElementById('pfModel').value.trim();
-    const category = document.getElementById('pfCategory').value;
+    const category = document.getElementById('pfCategory').value.trim() || 'Smartphone';
+    const price = Number(document.getElementById('pfPrice').value);
+    const discount = Number(document.getElementById('pfDiscount').value) || 0;
     const ram = document.getElementById('pfRam').value.trim();
-    const stock = Number(document.getElementById('pfStock').value);
-    const colors = document.getElementById('pfColors').value.split(',').map(c => c.trim()).filter(Boolean);
+    const storageRaw = document.getElementById('pfStorage').value.trim();
+    const colorsRaw = document.getElementById('pfColors').value.trim();
     const image = document.getElementById('pfImage').value.trim();
     const description = document.getElementById('pfDescription').value.trim();
+    const stock = Number(document.getElementById('pfStock').value);
 
-    const rows = storageList.querySelectorAll('.form-row');
-    const newStorageOptions = [];
-    rows.forEach(row => {
-      const size = row.querySelector('.pf-storage-size').value.trim();
-      const price = Number(row.querySelector('.pf-storage-price').value);
-      const was = Number(row.querySelector('.pf-storage-was').value) || price;
-      if (size && !isNaN(price)) newStorageOptions.push({ size, price, was });
-    });
-
-    if (!brand || !model || !newStorageOptions.length) {
-      errorEl.textContent = 'Please fill in brand, model, and at least one storage option with a price.';
-      errorEl.style.display = 'block';
+    if (!brand || !model || !price || price <= 0 || isNaN(stock) || stock < 0) {
+      showToast('Please fill in all required fields with valid values.', 'error');
       return;
     }
 
+    const was = discount > 0 ? Math.round(price / (1 - discount / 100)) : price;
+    const storageOptions = (storageRaw ? storageRaw.split(',') : ['256GB'])
+      .map(s => s.trim()).filter(Boolean)
+      .map(size => ({ size, price, was }));
+    const colors = (colorsRaw ? colorsRaw.split(',') : ['Black'])
+      .map(c => c.trim()).filter(Boolean);
+
     const payload = {
-      brand, model, category, ram, stock, colors, image, description,
-      storageOptions: newStorageOptions,
-      isNew: true,
-      rating: product ? product.rating : 4.5
+      brand, model, category, ram, stock,
+      image: image || PLACEHOLDER_IMG,
+      description,
+      colors,
+      storageOptions,
+      isNew: document.getElementById('pfIsNew').checked,
+      isFeatured: document.getElementById('pfIsFeatured').checked,
+      isOffer: discount > 0
     };
 
-    if (isEdit) {
-      updateProduct(productId, payload);
+    if (id) {
+      updateProduct(id, payload);
       showToast('Product updated.', 'success');
     } else {
       addProduct(payload);
       showToast('Product added.', 'success');
     }
 
-    modal.classList.remove('open');
-    renderAdminProducts(document.getElementById('adminMain'));
+    closeProductModal();
+    renderDashboardStats();
+    renderAdminProductsTable();
   });
+
+  const cancelBtn = document.getElementById('pfCancelBtn');
+  if (cancelBtn) cancelBtn.addEventListener('click', closeProductModal);
+  const closeBtn = document.getElementById('pfCloseBtn');
+  if (closeBtn) closeBtn.addEventListener('click', closeProductModal);
+}
+
+function openProductModal(id) {
+  const modal = document.getElementById('productFormModal');
+  const form = document.getElementById('productForm');
+  if (!modal || !form) return;
+  form.reset();
+
+  const title = document.getElementById('pfModalTitle');
+  const product = id ? getProductById(id) : null;
+
+  document.getElementById('pfId').value = id || '';
+  if (title) title.textContent = product ? 'Edit Product' : 'Add New Product';
+
+  if (product) {
+    document.getElementById('pfBrand').value = product.brand || '';
+    document.getElementById('pfModel').value = product.model || '';
+    document.getElementById('pfCategory').value = product.category || '';
+    const minOpt = getMinStorageOption(product);
+    document.getElementById('pfPrice').value = minOpt.price || '';
+    const discountPct = minOpt.was && minOpt.was > minOpt.price
+      ? Math.round((1 - minOpt.price / minOpt.was) * 100) : 0;
+    document.getElementById('pfDiscount').value = discountPct || '';
+    document.getElementById('pfRam').value = product.ram || '';
+    document.getElementById('pfStorage').value = (product.storageOptions || []).map(s => s.size).join(', ');
+    document.getElementById('pfColors').value = (product.colors || []).join(', ');
+    document.getElementById('pfImage').value = product.image || '';
+    document.getElementById('pfDescription').value = product.description || '';
+    document.getElementById('pfStock').value = product.stock;
+    document.getElementById('pfIsNew').checked = !!product.isNew;
+    document.getElementById('pfIsFeatured').checked = !!product.isFeatured;
+  }
 
   modal.classList.add('open');
 }
 
-/* ---------- Orders tab ---------- */
-function renderAdminOrders(main) {
-  const orders = loadOrders().slice().sort((a, b) => b.date - a.date);
-  main.innerHTML = `
-    <div class="page-header"><h1>Orders</h1><p>Manage and update customer orders</p></div>
-    <div class="admin-table-wrap">
-      <table class="admin-table">
-        <thead><tr><th>Order ID</th><th>Customer</th><th>Products</th><th>Total</th><th>Payment</th><th>Date</th><th>Status</th></tr></thead>
-        <tbody>
-          ${orders.map(o => `
-            <tr>
-              <td>#${o.id}</td>
-              <td>${escapeHtml(o.customerName)}<br><span style="color:var(--muted);font-size:11px;">${escapeHtml(o.userEmail)}</span></td>
-              <td>${o.products.map(p => `${escapeHtml(p.model)} ×${p.qty}`).join('<br>')}</td>
-              <td>${formatPrice(o.total)}</td>
-              <td>${escapeHtml(o.paymentMethod)}</td>
-              <td>${new Date(o.date).toLocaleDateString()}</td>
-              <td>
-                <select class="status-select" data-order="${o.id}">
-                  ${ORDER_STATUSES.map(s => `<option value="${s}" ${o.status === s ? 'selected' : ''}>${s}</option>`).join('')}
-                </select>
-              </td>
-            </tr>
-          `).join('') || '<tr><td colspan="7" style="text-align:center; color:var(--muted);">No orders yet</td></tr>'}
-        </tbody>
-      </table>
-    </div>
-  `;
-
-  main.querySelectorAll('.status-select').forEach(sel => {
-    sel.addEventListener('change', function () {
-      updateOrderStatus(this.dataset.order, this.value);
-    });
-  });
+function closeProductModal() {
+  const modal = document.getElementById('productFormModal');
+  if (modal) modal.classList.remove('open');
 }
 
-/* ---------- Users tab ---------- */
-function renderAdminUsers(main) {
+/* ============================================================
+   REQUIREMENT 13: ADMIN ORDER MANAGEMENT & STATUS UPDATE
+   ============================================================ */
+function renderAdminOrdersTable() {
+  const tbody = document.getElementById('adminOrdersTbody');
+  if (!tbody) return;
+
+  const orders = loadOrders().sort((a, b) => b.date - a.date);
+  if (!orders.length) {
+    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--text-muted); padding:24px;">No orders yet.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = orders.map(o => `
+    <tr>
+      <td>#${o.id}</td>
+      <td>${escapeHtml(o.customerName)}<br><small style="color:var(--text-muted);">${escapeHtml(o.userEmail)} · ${escapeHtml(o.phone || '')}</small></td>
+      <td>${o.products.map(p => `${escapeHtml(p.model)} (${escapeHtml(p.color)}, ${escapeHtml(p.storage)}) × ${p.qty}`).join('<br>')}</td>
+      <td>${escapeHtml(o.paymentMethod || '-')}<br><small style="color:var(--text-muted);">${new Date(o.date).toLocaleDateString()}</small></td>
+      <td>${formatPrice(o.total)}</td>
+      <td>
+        <select onchange="handleAdminStatusChange('${o.id}', this.value)" class="status-select">
+          ${ORDER_STATUSES.map(s => `<option value="${s}" ${o.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+        </select>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function handleAdminStatusChange(orderId, newStatus) {
+  const orders = loadOrders();
+  const order = orders.find(o => o.id === orderId);
+  if (!order) return;
+
+  const wasCancelled = order.status === 'Cancelled';
+  const isNowCancelled = newStatus === 'Cancelled';
+
+  // Restore or decrease stock if status switches to/from Cancelled
+  if (isNowCancelled && !wasCancelled) {
+    order.products.forEach(p => restoreStock(p.productId, p.qty));
+  } else if (!isNowCancelled && wasCancelled) {
+    order.products.forEach(p => decreaseStock(p.productId, p.qty));
+  }
+
+  order.status = newStatus;
+  saveOrders(orders);
+  showToast(`Order #${orderId} changed to ${newStatus}`, 'success');
+  renderDashboardStats();
+  renderSalesStatistics();
+  renderAdminProductsTable();
+  renderAdminOrdersTable();
+}
+
+function renderAdminUsersTable() {
+  const tbody = document.getElementById('adminUsersTbody');
+  if (!tbody) return;
+
   const users = getUsers();
-  main.innerHTML = `
-    <div class="page-header"><h1>Users</h1><p>All registered accounts</p></div>
-    <div class="admin-table-wrap">
-      <table class="admin-table">
-        <thead><tr><th>Name</th><th>Email</th><th>Role</th></tr></thead>
-        <tbody>
-          ${users.map(u => `
-            <tr>
-              <td>${escapeHtml(u.name)}</td>
-              <td>${escapeHtml(u.email)}</td>
-              <td>${u.role === 'admin' ? '<span class="nav-admin-badge">Admin</span>' : 'User'}</td>
-            </tr>
-          `).join('')}
-        </tbody>
-      </table>
-    </div>
-  `;
+  tbody.innerHTML = users.map(u => `
+    <tr>
+      <td>${escapeHtml(u.name)}</td>
+      <td>${escapeHtml(u.email)}</td>
+      <td><span class="role-badge role-${u.role}">${u.role}</span></td>
+    </tr>
+  `).join('');
 }
 
 document.addEventListener('DOMContentLoaded', function () {
-  if (document.getElementById('adminMain')) {
+  if (document.getElementById('adminMainWrap')) {
     initAdminPage();
   }
 });
