@@ -134,4 +134,5 @@ viewAllBtn.addEventListener("click", function () {
     alert("Showing all Apple products...");
 
 });
+
 displayProducts(products);
